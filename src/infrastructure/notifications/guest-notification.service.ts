@@ -419,19 +419,21 @@ export async function sendReservationReminder(reservationId: string) {
 
 
 
+export const REMINDER_BATCH_SIZE = 1;
+
 export async function runDailyReminders(now: Date = new Date()) {
   const targetDate = getDailyReminderTargetDate(now);
 
-  const [reservations] = await Promise.all([
-    prisma.reservation.findMany({
-      where: {
-        date: targetDate,
-        status: ReservationStatus.confirmed,
-        reminderSentAt: null,
-      },
-      select: { id: true },
-    }),
-  ]);
+  const reservations = await prisma.reservation.findMany({
+    where: {
+      date: targetDate,
+      status: ReservationStatus.confirmed,
+      reminderSentAt: null,
+    },
+    orderBy: { createdAt: "asc" },
+    take: REMINDER_BATCH_SIZE,
+    select: { id: true },
+  });
 
   const results = {
     reservations: { total: reservations.length, sent: 0, failed: 0 },
