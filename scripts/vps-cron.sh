@@ -6,7 +6,7 @@
 #   sudo bash /opt/rooma-ceritarasa/scripts/vps-cron.sh no-show
 #
 # Crontab (root), timezone server Asia/Jakarta:
-#   0 0 * * * /opt/rooma-ceritarasa/scripts/vps-cron.sh reminders >> /var/log/rooma-cron.log 2>&1
+#   */5 6-9 * * * /opt/rooma-ceritarasa/scripts/vps-cron.sh reminders >> /var/log/rooma-cron.log 2>&1
 #   */15 * * * * /opt/rooma-ceritarasa/scripts/vps-cron.sh no-show >> /var/log/rooma-cron.log 2>&1
 
 set -euo pipefail
