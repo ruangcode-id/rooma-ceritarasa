@@ -3,8 +3,8 @@
 # Salin ke VPS (mis. /opt/rooma/scripts/vps-cron.sh), chmod +x, lalu jadwalkan.
 #
 # Crontab contoh (waktu server = Asia/Jakarta lebih aman):
-#   # Reminder H-1 — setiap hari jam 00:00 WIB (sesuaikan)
-#   0 0 * * * /opt/rooma/scripts/vps-cron.sh reminders >> /var/log/rooma-cron.log 2>&1
+#   # Reminder H-1 — setiap 5 menit pukul 06:00–09:55 WIB (1 pesan/eksekusi)
+#   */5 6-9 * * * /opt/rooma/scripts/vps-cron.sh reminders >> /var/log/rooma-cron.log 2>&1
 #   # Auto no-show — setiap 15 menit
 #   */15 * * * * /opt/rooma/scripts/vps-cron.sh no-show >> /var/log/rooma-cron.log 2>&1
 #
