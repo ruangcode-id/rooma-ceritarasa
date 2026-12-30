@@ -390,7 +390,20 @@ export async function notifyGuestPaymentSuccess(reservationId: string) {
   }
 }
 
+async function isReservationReminderEnabled(): Promise<boolean> {
+  const row = await SettingsRepository.getOrCreateSingleton();
+  return row.isReminderEnabled !== false;
+}
+
 export async function sendReservationReminder(reservationId: string) {
+  const reminderEnabled = await isReservationReminderEnabled();
+  if (!reminderEnabled) {
+    return {
+      sent: false as const,
+      warning: "Reservation reminder is currently disabled in settings.",
+    };
+  }
+
   const reservation = await getReservationNotifyContext(reservationId);
   if (!reservation || reservation.status !== ReservationStatus.confirmed) {
     return { sent: false as const, warning: "Reservasi tidak eligible untuk reminder." };
@@ -421,6 +434,15 @@ export async function sendReservationReminder(reservationId: string) {
 
 export async function runDailyReminders(now: Date = new Date()) {
   const targetDate = getDailyReminderTargetDate(now);
+  const reminderEnabled = await isReservationReminderEnabled();
+
+  if (!reminderEnabled) {
+    return {
+      skipped: true as const,
+      reason: "Reservation reminders are disabled in settings.",
+      reservations: { total: 0, sent: 0, failed: 0 },
+    };
+  }
 
   const [reservations] = await Promise.all([
     prisma.reservation.findMany({

@@ -39,6 +39,7 @@ export const updateRestaurantSettingsSchema = z.object({
   seoDescription: z.string().trim().max(500).optional().nullable(),
   confirmationTemplate: z.string().trim().max(5000).optional().nullable(),
   reminderTemplate: z.string().trim().max(5000).optional().nullable(),
+  isReminderEnabled: z.boolean().optional(),
 });
 
 export type UpdateRestaurantSettingsInput = z.infer<

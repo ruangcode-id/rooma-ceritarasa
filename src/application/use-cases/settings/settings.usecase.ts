@@ -52,6 +52,9 @@ export const SettingsUseCase = {
     if (parsed.reminderTemplate !== undefined) {
       data.reminderTemplate = parsed.reminderTemplate;
     }
+    if (parsed.isReminderEnabled !== undefined) {
+      data.isReminderEnabled = parsed.isReminderEnabled;
+    }
 
     const updated = await SettingsRepository.updateSingleton(current.id, data);
     return serializeRestaurantSetting(updated);

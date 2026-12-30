@@ -29,6 +29,7 @@ export interface RestaurantSettingEntity {
   seoDescription: string | null;
   confirmationTemplate: string | null;
   reminderTemplate: string | null;
+  isReminderEnabled: boolean;
   waTemplates: MessageTemplates | null;
   emailTemplates: MessageTemplates | null;
   updatedAt: string;

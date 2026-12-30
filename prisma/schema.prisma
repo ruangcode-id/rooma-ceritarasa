@@ -195,6 +195,7 @@ model RestaurantSetting {
   seoDescription       String?  @map("seo_description") @db.Text
   confirmationTemplate String?  @map("confirmation_template") @db.Text
   reminderTemplate     String?  @map("reminder_template") @db.Text
+  isReminderEnabled    Boolean  @default(true) @map("is_reminder_enabled")
   waTemplates          Json?    @map("wa_templates")
   emailTemplates       Json?    @map("email_templates")
   updatedAt            DateTime @updatedAt @map("updated_at")

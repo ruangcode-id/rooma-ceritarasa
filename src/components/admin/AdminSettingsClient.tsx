@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { CheckCircle, WarningCircle, Books, Browser, Spinner } from "@phosphor-icons/react";
+import { CheckCircle, WarningCircle, Books, Browser, Spinner, WhatsappLogo } from "@phosphor-icons/react";
 import type { UpdateRestaurantSettingsInput } from "@/validations/settings.validation";
 import { handleApiError } from "@/lib/handle-api-error";
 
-type AdminSettingsData = Pick<UpdateRestaurantSettingsInput, 'maxGuestsPerDay' | 'depositPercent' | 'cancellationPolicy' | 'confirmationTemplate' | 'reminderTemplate' | 'seoTitle' | 'seoDescription'>;
+type AdminSettingsData = Pick<UpdateRestaurantSettingsInput, 'maxGuestsPerDay' | 'depositPercent' | 'cancellationPolicy' | 'confirmationTemplate' | 'reminderTemplate' | 'isReminderEnabled' | 'seoTitle' | 'seoDescription'>;
 
 export default function AdminSettingsClient() {
   const [isLoading, setIsLoading] = useState(true);
@@ -19,6 +19,7 @@ export default function AdminSettingsClient() {
     cancellationPolicy: "",
     confirmationTemplate: "",
     reminderTemplate: "",
+    isReminderEnabled: true,
     seoTitle: "",
     seoDescription: "",
   });
@@ -38,6 +39,7 @@ export default function AdminSettingsClient() {
             cancellationPolicy: d.cancellationPolicy || "",
             confirmationTemplate: d.confirmationTemplate || "",
             reminderTemplate: d.reminderTemplate || "",
+            isReminderEnabled: d.isReminderEnabled ?? true,
             seoTitle: d.seoTitle || "",
             seoDescription: d.seoDescription || "",
           });
@@ -60,6 +62,15 @@ export default function AdminSettingsClient() {
       [name]: type === 'number' ? (value ? Number(value) : null) : value 
     }));
   };
+
+  const handleToggleReminder = () => {
+    setFormData(prev => ({
+      ...prev,
+      isReminderEnabled: !(prev.isReminderEnabled ?? true),
+    }));
+  };
+
+  const isReminderEnabled = formData.isReminderEnabled ?? true;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -153,6 +164,69 @@ export default function AdminSettingsClient() {
               sesuai arahan. Jika diperlukan, silakan dikembalikan ke grid ini. 
             */}
             
+          </div>
+        </section>
+
+        {/* WhatsApp Reminder Section */}
+        <section className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+          <div className="flex items-center gap-3 mb-6 text-slate-900 border-b border-slate-100 pb-4">
+            <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
+              <WhatsappLogo size={24} weight="fill" />
+            </div>
+            <div>
+              <h2 className="text-lg font-bold">WhatsApp Reminder</h2>
+              <p className="text-xs text-slate-500">Control automatic H-1 reservation reminders sent via WhatsApp.</p>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-sm font-semibold text-slate-900">H-1 Automatic Reminder</span>
+                <span
+                  className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                    isReminderEnabled
+                      ? "bg-emerald-100 text-emerald-700"
+                      : "bg-amber-100 text-amber-700"
+                  }`}
+                >
+                  {isReminderEnabled ? "Active" : "Paused"}
+                </span>
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                {isReminderEnabled
+                  ? "Automatic H-1 WhatsApp reminders will be sent to confirmed guests for the following day."
+                  : "Automatic H-1 WhatsApp reminders are paused. Booking confirmations and check-in QR code messages remain active."}
+              </p>
+              <p className="mt-1.5 text-[11px] text-slate-500">
+                Changes take effect after clicking Save Settings.
+              </p>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-3 border-t border-slate-200 pt-3 sm:border-0 sm:pt-0">
+              <span className="text-xs font-semibold text-slate-500 select-none">
+                {isReminderEnabled ? "Enabled" : "Disabled"}
+              </span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isReminderEnabled}
+                aria-label="Toggle H-1 WhatsApp reservation reminder"
+                onClick={handleToggleReminder}
+                disabled={isSaving}
+                className={`relative h-7 w-12 shrink-0 rounded-full border transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/30 disabled:cursor-not-allowed disabled:opacity-60 ${
+                  isReminderEnabled
+                    ? "border-slate-900 bg-slate-900"
+                    : "border-slate-300 bg-slate-200"
+                }`}
+              >
+                <span
+                  className={`absolute top-0.5 block size-5.5 rounded-full bg-white shadow-sm transition-all duration-300 ${
+                    isReminderEnabled ? "left-[calc(100%-1.625rem)]" : "left-0.5"
+                  }`}
+                />
+              </button>
+            </div>
           </div>
         </section>
 

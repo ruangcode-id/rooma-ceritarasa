@@ -41,6 +41,7 @@ export function serializeRestaurantSetting(
     seoDescription: row.seoDescription,
     confirmationTemplate: row.confirmationTemplate,
     reminderTemplate: row.reminderTemplate,
+    isReminderEnabled: row.isReminderEnabled,
     waTemplates: asRecord(row.waTemplates) as MessageTemplates | null,
     emailTemplates: asRecord(row.emailTemplates) as MessageTemplates | null,
     updatedAt: row.updatedAt.toISOString(),
